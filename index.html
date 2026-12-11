@@ -18,11 +18,11 @@ Referencias vistas: reels/neurolab/pagina-carrusel.html, reels/neurolab/leccion-
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <title>Aura.SPIA · La bóveda</title>
-<meta name="description" content="Todos mis enlaces en un sitio: redes, carruseles, lecciones y las herramientas de IA que uso para construir JARVIS y AUTRON.">
+<meta name="description" content="Todos mis enlaces en un sitio: redes, plantillas de Notion, carruseles, lecciones y las herramientas de IA que uso para construir JARVIS y AUTRON.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aura.SPIA">
 <meta property="og:title" content="Aura.SPIA · La bóveda">
-<meta property="og:description" content="Redes, carruseles, lecciones y herramientas de IA. Aprendo a programar y lo enseño en directo, fallos incluidos.">
+<meta property="og:description" content="Redes, plantillas de Notion, carruseles y herramientas de IA. Aprendo a programar y lo enseño en directo, fallos incluidos.">
 <meta property="og:url" content="https://alvaroicardo.github.io/aura-spia/">
 <meta property="og:image" content="https://alvaroicardo.github.io/aura-spia/og.png">
 <meta property="og:image:width" content="1200">
@@ -134,6 +134,11 @@ a.tarjeta:focus-visible { outline: 2px solid var(--blanco); outline-offset: 3px;
 /* Proyectos */
 .proyecto .estado { margin-top: auto; padding-top: 10px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
 
+/* Plantillas: el pack ocupa toda la fila; debajo, las tres con su portada */
+.plantillas li:first-child { grid-column: 1 / -1; }
+.plantilla img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; margin: 0 0 14px; border: 1px solid var(--gris-oscuro); }
+.plantilla .estado { margin-top: auto; padding-top: 12px; font-size: 16px; color: var(--gris); }
+
 /* ---------- Pie ---------- */
 footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--gris-oscuro); color: var(--gris); font-size: 14px; text-align: center; }
 footer p { margin: 0 0 6px; }
@@ -144,7 +149,7 @@ footer p { margin: 0 0 6px; }
   .redes { grid-template-columns: repeat(2, 1fr); }
   .destacados { grid-template-columns: repeat(2, 1fr); align-items: start; }   /* cada destacado, de su altura */
   .herramientas { grid-template-columns: repeat(2, 1fr); }
-  .proyectos { grid-template-columns: repeat(3, 1fr); }
+  .proyectos, .plantillas { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1024px) {
   .redes { grid-template-columns: repeat(4, 1fr); }
@@ -180,19 +185,24 @@ footer p { margin: 0 0 6px; }
     <ul class="rejilla redes" id="redes"></ul>
   </section>
 
-  <section aria-labelledby="t-destacados">
-    <div class="titulo-seccion"><span class="numero">02</span><h2 id="t-destacados">Lo importante</h2></div>
-    <ul class="rejilla destacados" id="destacados"></ul>
+  <section aria-labelledby="t-plantillas">
+    <div class="titulo-seccion"><span class="numero">02</span><h2 id="t-plantillas">Plantillas de Notion</h2></div>
+    <ul class="rejilla plantillas" id="plantillas"></ul>
   </section>
 
-  <section aria-labelledby="t-herramientas">
-    <div class="titulo-seccion"><span class="numero">03</span><h2 id="t-herramientas">Herramientas de IA</h2></div>
-    <ul class="rejilla herramientas" id="herramientas"></ul>
+  <section aria-labelledby="t-destacados">
+    <div class="titulo-seccion"><span class="numero">03</span><h2 id="t-destacados">Lo importante</h2></div>
+    <ul class="rejilla destacados" id="destacados"></ul>
   </section>
 
   <section aria-labelledby="t-proyectos">
     <div class="titulo-seccion"><span class="numero">04</span><h2 id="t-proyectos">Mis proyectos</h2></div>
     <ul class="rejilla proyectos" id="proyectos"></ul>
+  </section>
+
+  <section aria-labelledby="t-herramientas">
+    <div class="titulo-seccion"><span class="numero">05</span><h2 id="t-herramientas">Herramientas de IA</h2></div>
+    <ul class="rejilla herramientas" id="herramientas"></ul>
   </section>
 
   <noscript><p class="texto">Esta página necesita JavaScript para enseñar las tarjetas. Mientras tanto: <a href="https://www.instagram.com/alvaro.icardo.aura/">Instagram</a>.</p></noscript>
@@ -261,6 +271,21 @@ footer p { margin: 0 0 6px; }
     a.appendChild(crear('p', 'texto', d.texto));
     a.appendChild(crear('span', 'ir', 'Abrir →'));
     return a;
+  });
+
+  // Sin enlace de venta, la tarjeta no se pulsa y pone «Muy pronto»
+  poner('plantillas', D.plantillas, function (p) {
+    var caja = p.enlace ? enlace(p.enlace, 'tarjeta plantilla') : crear('div', 'tarjeta plantilla');
+    if (p.imagen) {
+      var img = crear('img');
+      img.src = p.imagen; img.alt = ''; img.width = 1500; img.height = 600; img.loading = 'lazy';
+      caja.appendChild(img);
+    }
+    caja.appendChild(crear('span', 'etiqueta', p.tipo));
+    caja.appendChild(crear('span', 'nombre', p.nombre));
+    caja.appendChild(crear('p', 'texto', p.texto));
+    caja.appendChild(p.enlace ? crear('span', 'ir', p.boton + ' →') : crear('span', 'estado', 'Muy pronto'));
+    return caja;
   });
 
   poner('herramientas', D.herramientas, function (h) {

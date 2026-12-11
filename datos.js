@@ -31,7 +31,7 @@ window.BOVEDA = {
      enlace: una página de este sitio (como "neurolab/") o una dirección completa (https://...)
      imagen: opcional; si no tienes, borra esa parte (desde imagen: hasta la coma) */
   destacados: [
-    { tipo: "Vídeo",    titulo: "Le pedí una alarma a mi IA",    texto: "…y al final me la puse yo. 25 segundos, fallos incluidos.",     enlace: "https://www.instagram.com/reel/DgIqzolgUrm/", imagen: "portadas/alarma.jpg" },
+    { tipo: "Vídeo",    titulo: "11 agentes y ninguno es una IA", texto: "Trabajan para mí sin internet y cuestan 0 € al mes. 20 segundos.", enlace: "https://www.instagram.com/reel/Dgux83FgeLo/", imagen: "portadas/agentes.jpg" },
     { tipo: "Carrusel", titulo: "NeuroLab: así piensa una IA",  texto: "De una neurona a una red neuronal, en 8 láminas.",              enlace: "neurolab/",             imagen: "neurolab/salida/carrusel/neurolab-carrusel-01.png" },
     { tipo: "Lección",  titulo: "Juega con una neurona",         texto: "Mueve tú los pesos y mira cuándo se dispara. Sin instalar nada.", enlace: "neurolab/leccion.html" },
   ],
@@ -45,7 +45,7 @@ window.BOVEDA = {
     { nombre: "ChatGPT",     para: "Sacar ideas de vídeo y redactar correos.",                enlace: "https://chatgpt.com/" },
     { nombre: "Gemini",      para: "Buscar información y montar planes de estudio.",          enlace: "https://gemini.google.com/" },
     { nombre: "Grok",        para: "Comparar propuestas y revisar el trabajo de mis agentes.", enlace: "https://grok.com/" },
-    { nombre: "ElevenLabs",  para: "Poner voz a mis vídeos y a JARVIS.",                       enlace: "https://elevenlabs.io/" },
+    { nombre: "Qwen3-TTS",   para: "Clonar mi voz en mi ordenador para mis vídeos.",          enlace: "https://github.com/QwenLM/Qwen3-TTS" },
     { nombre: "Higgsfield",  para: "Planos de vídeo hechos con IA para mis reels.",            enlace: "https://higgsfield.ai/" },
     { nombre: "Canva",       para: "Portadas y carruseles.",                                   enlace: "https://www.canva.com/" },
     { nombre: "Notion",      para: "Organizar estudio y contenido; con ella hago plantillas.", enlace: "https://www.notion.com/" },
@@ -58,6 +58,18 @@ window.BOVEDA = {
     { nombre: "JARVIS",       estado: "en construcción", texto: "Mi asistente de trabajo, hecho con Claude Code: planifica mi semana, prepara borradores y tiene un centro de mando por voz." },
     { nombre: "AUTRON",       estado: "en construcción", texto: "Un cerebro 3D que reúne mi código, mis recuerdos y mis agentes en una sola página." },
     { nombre: "Cartera SPIA", estado: "en construcción", texto: "Una app para ver y analizar una cartera de inversiones. Informa; no compra ni vende." },
+  ],
+
+  /* ---------- 5. PLANTILLAS DE NOTION ----------
+     En la página salen justo debajo de las redes.
+     enlace: vacío ("") = la tarjeta pone «Muy pronto» y no se puede pulsar.
+             Cuando la venta esté abierta, pega ahí la dirección y sale el botón.
+     boton: lo que pone el botón cuando hay enlace · imagen: opcional */
+  plantillas: [
+    { tipo: "Pack de 3", nombre: "Pack Notion para estudiar y crear contenido", texto: "Tres plantillas para estudiar con orden, publicar sin improvisar y guardar lo que te funciona con la IA. En español e inglés.", boton: "Comprar el pack", enlace: "" },
+    { tipo: "En el pack", nombre: "Panel de estudio",          texto: "Abre Notion y en cinco segundos verás qué te toca estudiar hoy.",           boton: "Verla",           enlace: "", imagen: "portadas/plantilla-estudio.png" },
+    { tipo: "En el pack", nombre: "Planificador de contenido", texto: "Ten siempre claro qué publicas esta semana y qué te funciona.",              boton: "Verla",           enlace: "", imagen: "portadas/plantilla-contenido.png" },
+    { tipo: "Gratis",     nombre: "Biblioteca de IA",          texto: "No vuelvas a escribir desde cero la instrucción que ya te funcionó.",        boton: "Conseguirla gratis", enlace: "", imagen: "portadas/plantilla-biblioteca.png" },
   ],
 
 };
